@@ -14,8 +14,8 @@ SCREEN = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 # You should use os.path.join() for loading images in Pygame, 
 # as it ensures your code is compatible across different operating systems.
 RUNNING = [
-    pygame.image.load(os.path.join("Images", "Dino", "DinoRun1.png")), 
-    pygame.image.load(os.path.join("Images", "Dino", "DinoRun2.png"))
+    pygame.image.load(os.path.join("Images", "Dino", "DinoRun1.png")),  # left leg
+    pygame.image.load(os.path.join("Images", "Dino", "DinoRun2.png"))   # right leg
 ]
 JUMPING = pygame.image.load(os.path.join("Images", "Dino", "DinoJump.png"))
 DUCKING = [
@@ -300,6 +300,7 @@ def menu(death_count):
         pygame.display.update()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
+                pygame.quit()
                 running = False
             if event.type == pygame.KEYDOWN:
                 main()
